@@ -1,6 +1,6 @@
 <?php declare(strict_types = 1);
 
-namespace PHPStan\Type\Nette;
+namespace PHPStan\Tests\Type\Nette;
 
 use Nette\Utils\ArrayHash;
 use PhpParser\Node\Arg;
@@ -14,6 +14,7 @@ use PHPStan\Type\Constant\ConstantBooleanType;
 use PHPStan\Type\Generic\TemplateTypeMap;
 use PHPStan\Type\IterableType;
 use PHPStan\Type\MixedType;
+use PHPStan\Type\Nette\FormContainerValuesDynamicReturnTypeExtension;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\UnionType;
 use PHPStan\Type\VerbosityLevel;
