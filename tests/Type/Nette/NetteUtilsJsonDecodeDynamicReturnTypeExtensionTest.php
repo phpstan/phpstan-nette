@@ -35,7 +35,7 @@ final class NetteUtilsJsonDecodeDynamicReturnTypeExtensionTest extends TypeInfer
 	 */
 	public static function getAdditionalConfigFiles(): array
 	{
-		return [__DIR__ . '/config/json_decode_extension.neon'];
+		return [__DIR__ . '/config/nette_json_decode_extension.neon'];
 	}
 
 }
