@@ -21,6 +21,8 @@ class TypeInferenceTest extends TypeInferenceTestCase
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/strings-length.php');
 
+		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/forms-container.php');
+
 		if (self::isInstalledVersionAtLeast('nette/database', '3.0.0')) {
 			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/active-row.php');
 		}
