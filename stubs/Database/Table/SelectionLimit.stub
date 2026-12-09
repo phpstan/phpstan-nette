@@ -5,6 +5,7 @@ namespace Nette\Database\Table;
 class Selection
 {
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-param positive-int|0|null $limit
      * @phpstan-param positive-int|0|null $offset
      */
@@ -13,6 +14,7 @@ class Selection
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-param positive-int|0 $page
      * @phpstan-param positive-int|0 $itemsPerPage
      */

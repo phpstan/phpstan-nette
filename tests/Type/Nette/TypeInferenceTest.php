@@ -55,6 +55,7 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/cache-341.php');
 		}
 
+		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/arrays.php');
 		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/html.php');
 		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/paginator.php');
 	}

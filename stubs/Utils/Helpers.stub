@@ -6,6 +6,7 @@ class Helpers
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param-immediately-invoked-callable $func
 	 */
 	public static function capture(callable $func): string

@@ -38,10 +38,11 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/Selection.stub',
 				'Forms/Rules.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
 				'Http/SessionSection.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHash.stub',
+				'Utils/ArraysGenerics.stub',
 				'Utils/Html.stub',
 				'Utils/Paginator.stub',
 			],
@@ -68,10 +69,11 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/Selection.stub',
 				'Forms/Rules.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
 				'Http/SessionSection.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/ArraysGenerics.stub',
 				'Utils/Html.stub',
 				'Utils/Paginator.stub',
 			],
@@ -132,7 +134,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 		yield 'nette/caching 3.4.1' => [
 			['nette/caching' => '3.4.1.0'] + self::NEWEST_VERSIONS,
 			[
-				'Caching/CacheWithGeneratorTypes.stub',
+				'Caching/CacheCallbacks.stub',
 				'Database/Table/SelectionLimit.stub',
 			],
 		];
@@ -140,7 +142,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 		yield 'nette/caching 3.4.3' => [
 			['nette/caching' => '3.4.3.0'] + self::NEWEST_VERSIONS,
 			[
-				'Caching/CacheWithGeneratorTypes.stub',
+				'Caching/CacheCallbacks.stub',
 				'Database/Table/SelectionLimit.stub',
 			],
 		];
@@ -182,7 +184,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Rules.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
 				'Utils/ArrayHash.stub',
 			],
 		];
@@ -192,7 +194,17 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
+				'Utils/ArrayHash.stub',
+			],
+		];
+
+		yield 'nette/forms 3.2.8' => [
+			['nette/forms' => '3.2.8.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Forms/Container.stub',
+				'Forms/Events.stub',
 				'Utils/ArrayHash.stub',
 			],
 		];
@@ -202,7 +214,6 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
 				'Utils/ArrayHash.stub',
 			],
 		];
@@ -212,9 +223,9 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/ArraysGenerics.stub',
 				'Utils/Html.stub',
 			],
 		];
@@ -247,6 +258,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/SelectionLimit.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/ArraysGenerics.stub',
 				'Utils/Html.stub',
 				'Utils/Paginator.stub',
 			],
@@ -258,6 +270,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/SelectionLimit.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/ArraysGenerics.stub',
 				'Utils/Html.stub',
 			],
 		];
@@ -267,6 +280,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Utils/ArrayHash.stub',
+				'Utils/ArraysGenerics.stub',
 				'Utils/Html.stub',
 				'Utils/Paginator.stub',
 			],
@@ -274,6 +288,24 @@ final class StubFilesExtensionLoaderTest extends TestCase
 
 		yield 'nette/utils 4.0.1' => [
 			['nette/utils' => '4.0.1.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/ArraysGenerics.stub',
+				'Utils/Html.stub',
+			],
+		];
+
+		yield 'nette/utils 4.0.4' => [
+			['nette/utils' => '4.0.4.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/ArraysGenerics.stub',
+				'Utils/Html.stub',
+			],
+		];
+
+		yield 'nette/utils 4.0.5' => [
+			['nette/utils' => '4.0.5.0'] + self::NEWEST_VERSIONS,
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Utils/Html.stub',
