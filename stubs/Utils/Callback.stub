@@ -6,6 +6,7 @@ class Callback
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param-immediately-invoked-callable $callable
 	 * @param mixed[] ...$args
 	 */
@@ -14,6 +15,7 @@ class Callback
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param-immediately-invoked-callable $callable
 	 * @param mixed[] $args
 	 */

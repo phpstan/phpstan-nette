@@ -37,7 +37,7 @@ class StubFilesExtensionLoader implements StubFilesExtension
 		if ($this->isInstalledVersionBelow('nette/caching', '3.4.1')) {
 			$files[] = $stubsDir . '/Caching/Cache.stub';
 		} elseif ($this->isInstalledVersionBelow('nette/caching', '4.0.0')) {
-			$files[] = $stubsDir . '/Caching/CacheWithGeneratorTypes.stub';
+			$files[] = $stubsDir . '/Caching/CacheCallbacks.stub';
 		}
 
 		// nette/component-model 3.1 replaced getComponents(bool $deep, ?string $filterType): \Iterator with getComponents(): array
@@ -83,6 +83,11 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Utils/ArrayHashRecursiveIterator.stub';
 		} elseif ($formsContainerStub || $this->isInstalledVersionBelow('nette/utils', '4.0.1')) {
 			$files[] = $stubsDir . '/Utils/ArrayHash.stub';
+		}
+
+		// nette/utils 4.0.5 declares the generics of some(), every() and map() itself
+		if ($this->isInstalledVersionBelow('nette/utils', '4.0.5')) {
+			$files[] = $stubsDir . '/Utils/ArraysGenerics.stub';
 		}
 
 		// nette/utils 4.1.3 declares the generics of Html itself

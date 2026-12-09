@@ -6,26 +6,23 @@ class Cache
 {
 
 	/**
-	 * @param ?(\Closure(mixed &$dependencies): mixed) $generator
+	 * @phpstan-phpdoc-additive
 	 * @param-immediately-invoked-callable $generator
-	 * @param ?array<string, mixed> $dependencies
 	 */
 	public function load(mixed $key, ?callable $generator = null, ?array $dependencies = null): mixed
 	{
 	}
 
 	/**
-	 * @template TKey of int|string
-	 * @param list<TKey> $keys
-	 * @param ?(\Closure(TKey $key, mixed &$dependencies): mixed) $generator
+	 * @phpstan-phpdoc-additive
 	 * @param-immediately-invoked-callable $generator
-	 * @return array<TKey, mixed>
 	 */
 	public function bulkLoad(array $keys, ?callable $generator = null): array
 	{
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param-immediately-invoked-callable $function
 	 */
 	public function call(callable $function): mixed
