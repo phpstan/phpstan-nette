@@ -21,12 +21,41 @@ class TypeInferenceTest extends TypeInferenceTestCase
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/strings-length.php');
 
+		if (self::isInstalledVersionAtLeast('nette/application', '3.2.10')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/route-list.php');
+		}
+
+		if (self::isInstalledVersionAtLeast('nette/component-model', '4.0.0')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/component-model-container-40.php');
+		} elseif (self::isInstalledVersionAtLeast('nette/component-model', '3.1.0')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/component-model-container-31.php');
+		} else {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/component-model-container-30.php');
+		}
+
 		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/forms-container.php');
+		if (self::isInstalledVersionAtLeast('nette/forms', '3.3.2')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/forms-container-332.php');
+		}
+		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/forms-rules.php');
+
+		if (self::isInstalledVersionAtLeast('nette/http', '3.3.4')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/session-section.php');
+		}
 
 		if (self::isInstalledVersionAtLeast('nette/database', '3.0.0')) {
 			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/active-row.php');
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/selection.php');
+		}
+		if (self::isInstalledVersionAtLeast('nette/database', '3.2.9')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/result-set-329.php');
 		}
 
+		if (self::isInstalledVersionAtLeast('nette/caching', '3.4.1')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/cache-341.php');
+		}
+
+		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/html.php');
 		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/paginator.php');
 	}
 

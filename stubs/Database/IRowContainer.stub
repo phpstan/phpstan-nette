@@ -1,0 +1,11 @@
+<?php
+
+namespace Nette\Database;
+
+/**
+ * @phpstan-extends \Traversable<int, IRow>
+ */
+interface IRowContainer extends \Traversable
+{
+
+}

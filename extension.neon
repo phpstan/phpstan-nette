@@ -5,29 +5,16 @@ parameters:
 		uncheckedExceptionClasses:
 			- 'Nette\InvalidArgumentException'
 	stubFiles:
-		- stubs/Application/Routers/RouteList.stub
 		- stubs/Application/UI/Component.stub
 		- stubs/Application/UI/Presenter.stub
-		- stubs/Caching/Cache.stub
 		- stubs/ComponentModel/Component.stub
-		- stubs/ComponentModel/Container.stub
 		- stubs/ComponentModel/IComponent.stub
 		- stubs/ComponentModel/IContainer.stub
-		- stubs/Database/ResultSet.stub
-		- stubs/Database/Table/ActiveRow.stub
-		- stubs/Database/Table/Selection.stub
-		- stubs/Forms/Container.stub
-		- stubs/Forms/Form.stub
-		- stubs/Forms/Rules.stub
-		- stubs/Http/SessionSection.stub
+		- stubs/Database/IRow.stub
+		- stubs/Database/IRowContainer.stub
 		- stubs/Http/FileUpload.stub
-		- stubs/Routing/Router.stub
-		- stubs/Utils/ArrayHash.stub
 		- stubs/Utils/Arrays.stub
-		- stubs/Utils/Callback.stub
 		- stubs/Utils/Helpers.stub
-		- stubs/Utils/Html.stub
-		- stubs/Utils/Paginator.stub
 		- stubs/Utils/Random.stub
 	universalObjectCratesClasses:
 		- Nette\Application\UI\ITemplate

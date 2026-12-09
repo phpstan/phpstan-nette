@@ -10,6 +10,16 @@ use function dirname;
 final class StubFilesExtensionLoaderTest extends TestCase
 {
 
+	private const NEWEST_VERSIONS = [
+		'nette/application' => '3.3.1.0',
+		'nette/caching' => '4.0.0.0',
+		'nette/component-model' => '4.0.2.0',
+		'nette/database' => '3.2.10.0',
+		'nette/forms' => '3.3.2.0',
+		'nette/http' => '3.4.2.0',
+		'nette/utils' => '4.1.6.0',
+	];
+
 	/**
 	 * @return iterable<string, array{array<string, string>, list<string>}>
 	 */
@@ -18,34 +28,271 @@ final class StubFilesExtensionLoaderTest extends TestCase
 		yield 'versions not known' => [
 			[],
 			[
+				'Application/Routers/RouteList.stub',
+				'Routing/Router.stub',
 				'Application/UI/Multiplier.stub',
+				'Caching/Cache.stub',
+				'ComponentModel/Container.stub',
+				'Database/ResultSet.stub',
+				'Database/Table/ActiveRow.stub',
+				'Database/Table/Selection.stub',
+				'Forms/Rules.stub',
+				'Forms/Container.stub',
+				'Forms/Form.stub',
+				'Http/SessionSection.stub',
+				'Utils/Callback.stub',
+				'Utils/ArrayHash.stub',
+				'Utils/Html.stub',
+				'Utils/Paginator.stub',
+			],
+		];
+
+		yield 'oldest versions' => [
+			[
+				'nette/application' => '3.0.0.0',
+				'nette/caching' => '3.0.0.0',
+				'nette/component-model' => '3.0.0.0',
+				'nette/database' => '3.0.0.0',
+				'nette/forms' => '3.0.0.0',
+				'nette/http' => '3.0.0.0',
+				'nette/utils' => '3.1.4.0',
+			],
+			[
+				'Application/Routers/RouteList.stub',
+				'Routing/Router.stub',
+				'Application/UI/Multiplier.stub',
+				'Caching/Cache.stub',
+				'ComponentModel/Container.stub',
+				'Database/ResultSet.stub',
+				'Database/Table/ActiveRow.stub',
+				'Database/Table/Selection.stub',
+				'Forms/Rules.stub',
+				'Forms/Container.stub',
+				'Forms/Form.stub',
+				'Http/SessionSection.stub',
+				'Utils/Callback.stub',
+				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/Html.stub',
+				'Utils/Paginator.stub',
+			],
+		];
+
+		yield 'newest versions' => [
+			self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
 			],
 		];
 
 		yield 'nette/application 3.2.3' => [
-			['nette/application' => '3.2.3.0'],
+			['nette/application' => '3.2.3.0'] + self::NEWEST_VERSIONS,
 			[
+				'Application/Routers/RouteList.stub',
+				'Routing/Router.stub',
 				'Application/UI/Multiplier.stub',
+				'Database/Table/SelectionLimit.stub',
 			],
 		];
 
 		yield 'nette/application 3.2.4' => [
-			['nette/application' => '3.2.4.0'],
+			['nette/application' => '3.2.4.0'] + self::NEWEST_VERSIONS,
 			[
+				'Application/Routers/RouteList.stub',
+				'Routing/Router.stub',
 				'Application/UI/NullableMultiplier.stub',
+				'Database/Table/SelectionLimit.stub',
 			],
 		];
 
 		yield 'nette/application 3.2.9' => [
-			['nette/application' => '3.2.9.0'],
+			['nette/application' => '3.2.9.0'] + self::NEWEST_VERSIONS,
 			[
+				'Application/Routers/RouteList.stub',
+				'Routing/Router.stub',
 				'Application/UI/NullableMultiplier.stub',
+				'Database/Table/SelectionLimit.stub',
 			],
 		];
 
 		yield 'nette/application 3.2.10' => [
-			['nette/application' => '3.2.10.0'],
-			[],
+			['nette/application' => '3.2.10.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/caching 3.4.0' => [
+			['nette/caching' => '3.4.0.0'] + self::NEWEST_VERSIONS,
+			[
+				'Caching/Cache.stub',
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/caching 3.4.1' => [
+			['nette/caching' => '3.4.1.0'] + self::NEWEST_VERSIONS,
+			[
+				'Caching/CacheWithGeneratorTypes.stub',
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/caching 3.4.3' => [
+			['nette/caching' => '3.4.3.0'] + self::NEWEST_VERSIONS,
+			[
+				'Caching/CacheWithGeneratorTypes.stub',
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/component-model 3.0.3' => [
+			['nette/component-model' => '3.0.3.0'] + self::NEWEST_VERSIONS,
+			[
+				'ComponentModel/Container.stub',
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/component-model 3.1.0' => [
+			['nette/component-model' => '3.1.0.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/database 3.2.8' => [
+			['nette/database' => '3.2.8.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/ResultSet.stub',
+				'Database/Table/ActiveRow.stub',
+				'Database/Table/Selection.stub',
+			],
+		];
+
+		yield 'nette/database 3.2.9' => [
+			['nette/database' => '3.2.9.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/forms 3.1.13' => [
+			['nette/forms' => '3.1.13.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Forms/Rules.stub',
+				'Forms/Container.stub',
+				'Forms/Form.stub',
+				'Utils/ArrayHash.stub',
+			],
+		];
+
+		yield 'nette/forms 3.1.14' => [
+			['nette/forms' => '3.1.14.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Forms/Container.stub',
+				'Forms/Form.stub',
+				'Utils/ArrayHash.stub',
+			],
+		];
+
+		yield 'nette/forms 3.2.9' => [
+			['nette/forms' => '3.2.9.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Forms/Container.stub',
+				'Forms/Form.stub',
+				'Utils/ArrayHash.stub',
+			],
+		];
+
+		yield 'nette/forms 3.2.9 with nette/utils 3.2.10' => [
+			['nette/forms' => '3.2.9.0', 'nette/utils' => '3.2.10.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Forms/Container.stub',
+				'Forms/Form.stub',
+				'Utils/Callback.stub',
+				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/Html.stub',
+			],
+		];
+
+		yield 'nette/forms 3.2.10' => [
+			['nette/forms' => '3.2.10.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/http 3.3.3' => [
+			['nette/http' => '3.3.3.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Http/SessionSection.stub',
+			],
+		];
+
+		yield 'nette/http 3.3.4' => [
+			['nette/http' => '3.3.4.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+			],
+		];
+
+		yield 'nette/utils 3.2.9' => [
+			['nette/utils' => '3.2.9.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/Callback.stub',
+				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/Html.stub',
+				'Utils/Paginator.stub',
+			],
+		];
+
+		yield 'nette/utils 3.2.10' => [
+			['nette/utils' => '3.2.10.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/Callback.stub',
+				'Utils/ArrayHashRecursiveIterator.stub',
+				'Utils/Html.stub',
+			],
+		];
+
+		yield 'nette/utils 4.0.0' => [
+			['nette/utils' => '4.0.0.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/ArrayHash.stub',
+				'Utils/Html.stub',
+				'Utils/Paginator.stub',
+			],
+		];
+
+		yield 'nette/utils 4.0.1' => [
+			['nette/utils' => '4.0.1.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/Html.stub',
+			],
+		];
+
+		yield 'nette/utils 4.1.2' => [
+			['nette/utils' => '4.1.2.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Utils/Html.stub',
+			],
+		];
+
+		yield 'nette/utils 4.1.3' => [
+			['nette/utils' => '4.1.3.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+			],
 		];
 	}
 
