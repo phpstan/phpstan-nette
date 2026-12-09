@@ -3,7 +3,6 @@
 namespace PHPStan\Stubs\Nette;
 
 use Composer\InstalledVersions;
-use OutOfBoundsException;
 use PHPStan\PhpDoc\StubFilesExtension;
 use function class_exists;
 use function dirname;
@@ -44,11 +43,27 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			return null;
 		}
 
-		try {
-			return InstalledVersions::getVersion($package);
-		} catch (OutOfBoundsException $e) {
-			return null;
+		foreach ($this->getInstalledPackages() as $installed) {
+			// The PHPStan PHAR registers the packages it is built with as well, nette/utils among them
+			if ($installed['root']['name'] === 'phpstan/phpstan-src') {
+				continue;
+			}
+
+			$version = $installed['versions'][$package]['version'] ?? null;
+			if ($version !== null) {
+				return $version;
+			}
 		}
+
+		return null;
+	}
+
+	/**
+	 * @return array<array{root: array{name: string, ...}, versions: array<string, array{version?: string, ...}>}>
+	 */
+	protected function getInstalledPackages(): array
+	{
+		return InstalledVersions::getAllRawData();
 	}
 
 }

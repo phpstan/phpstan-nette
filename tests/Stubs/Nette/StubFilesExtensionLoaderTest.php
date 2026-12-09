@@ -99,4 +99,40 @@ final class StubFilesExtensionLoaderTest extends TestCase
 		self::assertNull($loader->getVersion('nette/not-installed'));
 	}
 
+	public function testInstalledVersionIgnoresPhpstanPhar(): void
+	{
+		$loader = new class extends StubFilesExtensionLoader {
+
+			public function getVersion(string $package): ?string
+			{
+				return $this->getInstalledVersion($package);
+			}
+
+			protected function getInstalledPackages(): array
+			{
+				return [
+					[
+						'root' => ['name' => 'phpstan/phpstan-src'],
+						'versions' => [
+							'nette/di' => ['version' => '3.1.10.0'],
+							'nette/utils' => ['version' => '3.2.10.0'],
+						],
+					],
+					[
+						'root' => ['name' => 'my/project'],
+						'versions' => [
+							'nette/forms' => [],
+							'nette/utils' => ['version' => '4.1.6.0'],
+						],
+					],
+				];
+			}
+
+		};
+
+		self::assertSame('4.1.6.0', $loader->getVersion('nette/utils'));
+		self::assertNull($loader->getVersion('nette/di'));
+		self::assertNull($loader->getVersion('nette/forms'));
+	}
+
 }
