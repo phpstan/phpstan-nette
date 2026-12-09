@@ -13,21 +13,30 @@ class TypeInferenceTest extends TypeInferenceTestCase
 
 	public function dataFileAsserts(): iterable
 	{
-		try {
-			$applicationVersion = class_exists(InstalledVersions::class)
-				? InstalledVersions::getVersion('nette/application')
-				: null;
-		} catch (OutOfBoundsException $e) {
-			$applicationVersion = null;
-		}
-
-		if ($applicationVersion !== null && version_compare($applicationVersion, '3.2.4', '>=')) {
+		if (self::isInstalledVersionAtLeast('nette/application', '3.2.4')) {
 			yield from self::gatherAssertTypes(__DIR__ . '/data/multiplierApplication324.php');
 		} else {
 			yield from self::gatherAssertTypes(__DIR__ . '/data/multiplier.php');
 		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/strings-length.php');
+
+		yield from self::gatherAssertTypes(__DIR__ . '/data/stubs/paginator.php');
+	}
+
+	private static function isInstalledVersionAtLeast(string $package, string $version): bool
+	{
+		if (!class_exists(InstalledVersions::class)) {
+			return false;
+		}
+
+		try {
+			$installedVersion = InstalledVersions::getVersion($package);
+		} catch (OutOfBoundsException $e) {
+			return false;
+		}
+
+		return $installedVersion !== null && version_compare($installedVersion, $version, '>=');
 	}
 
 	/**
