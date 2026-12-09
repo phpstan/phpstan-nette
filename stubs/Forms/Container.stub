@@ -5,16 +5,12 @@ namespace Nette\Forms;
 use Nette\Utils\ArrayHash;
 
 /**
+ * @phpstan-phpdoc-additive
  * @property-read string $name
  * @property   ArrayHash<mixed> $values
- * @property-read \Iterator<array-key, mixed> $controls
- * @property-read Form|null $form
  * @phpstan-implements \ArrayAccess<string, \Nette\ComponentModel\IComponent>
  */
 class Container implements \ArrayAccess
 {
-
-	/** @var array<callable(static, mixed): void> */
-	public $onValidate;
 
 }

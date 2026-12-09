@@ -59,12 +59,13 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Forms/Rules.stub';
 		}
 
-		// nette/forms 3.2.9 declares the event types and 3.2.10 the Container properties itself.
-		// Form.stub is loaded together with Container.stub, which refers to Form.
+		// nette/forms 3.2.9 declares the event types and 3.2.10 Container::$name itself
 		$formsContainerStub = $this->isInstalledVersionBelow('nette/forms', '3.2.10');
 		if ($formsContainerStub) {
 			$files[] = $stubsDir . '/Forms/Container.stub';
-			$files[] = $stubsDir . '/Forms/Form.stub';
+		}
+		if ($this->isInstalledVersionBelow('nette/forms', '3.2.9')) {
+			$files[] = $stubsDir . '/Forms/Events.stub';
 		}
 
 		// nette/http 3.3.4 declares the generics of SessionSection itself

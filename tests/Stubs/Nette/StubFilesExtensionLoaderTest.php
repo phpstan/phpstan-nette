@@ -38,7 +38,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/Selection.stub',
 				'Forms/Rules.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
 				'Http/SessionSection.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHash.stub',
@@ -69,7 +69,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/Selection.stub',
 				'Forms/Rules.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
 				'Http/SessionSection.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHashRecursiveIterator.stub',
@@ -184,7 +184,7 @@ final class StubFilesExtensionLoaderTest extends TestCase
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Rules.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
 				'Utils/ArrayHash.stub',
 			],
 		];
@@ -194,7 +194,17 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
+				'Forms/Events.stub',
+				'Utils/ArrayHash.stub',
+			],
+		];
+
+		yield 'nette/forms 3.2.8' => [
+			['nette/forms' => '3.2.8.0'] + self::NEWEST_VERSIONS,
+			[
+				'Database/Table/SelectionLimit.stub',
+				'Forms/Container.stub',
+				'Forms/Events.stub',
 				'Utils/ArrayHash.stub',
 			],
 		];
@@ -204,7 +214,6 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
 				'Utils/ArrayHash.stub',
 			],
 		];
@@ -214,7 +223,6 @@ final class StubFilesExtensionLoaderTest extends TestCase
 			[
 				'Database/Table/SelectionLimit.stub',
 				'Forms/Container.stub',
-				'Forms/Form.stub',
 				'Utils/Callback.stub',
 				'Utils/ArrayHashRecursiveIterator.stub',
 				'Utils/ArraysGenerics.stub',
