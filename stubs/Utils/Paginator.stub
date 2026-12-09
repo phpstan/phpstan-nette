@@ -14,7 +14,7 @@ class Paginator
 	}
 
 	/**
-	 * @phpstan-return positive-int|0
+	 * @phpstan-return positive-int
 	 */
 	public function getItemsPerPage(): int
 	{

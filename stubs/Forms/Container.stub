@@ -5,6 +5,7 @@ namespace Nette\Forms;
 use Nette\Utils\ArrayHash;
 
 /**
+ * @property-read string $name
  * @property   ArrayHash<mixed> $values
  * @property-read \Iterator<array-key, mixed> $controls
  * @property-read Form|null $form

@@ -1,0 +1,54 @@
+<?php
+
+namespace Nette\Utils;
+
+/**
+ * @template T
+ * @implements \IteratorAggregate<array-key, T>
+ * @implements \ArrayAccess<array-key, T>
+ */
+class ArrayHash extends \stdClass implements \ArrayAccess, \Countable, \IteratorAggregate
+{
+
+	/**
+	 * @return \RecursiveArrayIterator<array-key, T>
+	 */
+	public function getIterator(): \RecursiveArrayIterator
+	{
+		// nothing
+	}
+
+	/**
+	 * @param T $value
+	 */
+	public function offsetSet($key, $value): void
+	{
+		// nothing
+	}
+
+	/**
+	 * @param array-key $key
+	 * @return T
+	 */
+	public function offsetGet($key)
+	{
+		// nothing
+	}
+
+	/**
+	 * @param array-key $key
+	 */
+	public function offsetExists($key): bool
+	{
+		// nothing
+	}
+
+	/**
+	 * @param array-key $key
+	 */
+	public function offsetUnset($key): void
+	{
+		// nothing
+	}
+
+}
