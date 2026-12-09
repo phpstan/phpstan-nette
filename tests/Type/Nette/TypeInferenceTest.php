@@ -21,8 +21,8 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			$applicationVersion = null;
 		}
 
-		if ($applicationVersion !== null && version_compare($applicationVersion, '3.2.5', '>=')) {
-			yield from self::gatherAssertTypes(__DIR__ . '/data/multiplierApplication325.php');
+		if ($applicationVersion !== null && version_compare($applicationVersion, '3.2.4', '>=')) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/multiplierApplication324.php');
 		} else {
 			yield from self::gatherAssertTypes(__DIR__ . '/data/multiplier.php');
 		}

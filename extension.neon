@@ -55,7 +55,7 @@ parameters:
 
 services:
 	-
-		class: PHPStan\Stubs\Nette\Application\StubFilesExtensionLoader
+		class: PHPStan\Stubs\Nette\StubFilesExtensionLoader
 		tags:
 			- phpstan.stubFilesExtension
 
