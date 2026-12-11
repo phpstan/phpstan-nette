@@ -25,7 +25,7 @@ class DoNotExtendNetteObjectRule implements Rule
 	{
 		$classReflection = $node->getClassReflection();
 		$parentClass = $classReflection->getNativeReflection()->getParentClass();
-		if ($parentClass !== false && in_array($parentClass->getName(), [ // @phpstan-ignore-line
+		if ($parentClass !== false && in_array($parentClass->getName(), [
 			'Nette\Object',
 			'Nette\LegacyObject',
 		], true)) {

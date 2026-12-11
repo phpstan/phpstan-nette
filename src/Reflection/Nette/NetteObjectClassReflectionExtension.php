@@ -96,7 +96,7 @@ class NetteObjectClassReflectionExtension implements MethodsClassReflectionExten
 	{
 		$class = $class->getParentClass();
 		while ($class !== false) {
-			if (in_array($class->getName(), [ // @phpstan-ignore-line
+			if (in_array($class->getName(), [
 				'Nette\Object',
 				'Nette\LegacyObject',
 			], true)) {
