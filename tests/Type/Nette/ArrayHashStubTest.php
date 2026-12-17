@@ -5,6 +5,7 @@ namespace PHPStan\Type\Nette;
 use Iterator;
 use Nette\Utils\ArrayHash;
 use PHPStan\Testing\TypeInferenceTestCase;
+use RecursiveArrayIterator;
 use ReflectionMethod;
 use ReflectionNamedType;
 
@@ -17,11 +18,15 @@ final class ArrayHashStubTest extends TypeInferenceTestCase
 
 		// nette/utils 4.0+ declares getIterator(): \Iterator, older versions \RecursiveArrayIterator
 		$iteratorReturnType = (new ReflectionMethod(ArrayHash::class, 'getIterator'))->getReturnType();
-		if (!$iteratorReturnType instanceof ReflectionNamedType || $iteratorReturnType->getName() !== Iterator::class) {
+		if (!$iteratorReturnType instanceof ReflectionNamedType) {
 			return;
 		}
 
-		yield from self::gatherAssertTypes(__DIR__ . '/data/array-hash-iterator.php');
+		if ($iteratorReturnType->getName() === Iterator::class) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/array-hash-iterator.php');
+		} elseif ($iteratorReturnType->getName() === RecursiveArrayIterator::class) {
+			yield from self::gatherAssertTypes(__DIR__ . '/data/array-hash-recursive-iterator.php');
+		}
 	}
 
 	/**

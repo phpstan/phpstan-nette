@@ -1,0 +1,12 @@
+<?php
+
+namespace Nette\Database;
+
+/**
+ * @phpstan-extends \Traversable<string, mixed>
+ * @phpstan-extends \ArrayAccess<string, mixed>
+ */
+interface IRow extends \Traversable, \ArrayAccess
+{
+
+}
