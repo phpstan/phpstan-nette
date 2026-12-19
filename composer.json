@@ -30,7 +30,19 @@
 		"shipmonk/name-collision-detector": "^2.1"
 	},
 	"config": {
-		"sort-packages": true
+		"sort-packages": true,
+		"audit": {
+			"ignore": {
+				"GHSA-p2hj-m785-hrx9": {
+					"apply": "block",
+					"reason": "nette/http is a dev dependency for tests; all versions that support PHP < 8.3 are affected"
+				},
+				"GHSA-mp5c-9gfw-hcpj": {
+					"apply": "block",
+					"reason": "nette/php-generator is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
+				}
+			}
+		}
 	},
 	"extra": {
 		"phpstan": {
