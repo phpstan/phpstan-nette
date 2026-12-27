@@ -37,7 +37,7 @@ class StringsLengthDynamicReturnTypeExtension implements DynamicStaticMethodRetu
 			return IntegerRangeType::fromInterval(1, null);
 		}
 
-		return null;
+		return IntegerRangeType::fromInterval(0, null);
 	}
 
 }
