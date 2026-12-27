@@ -40,6 +40,8 @@ assertType('mixed~null', $someControl['unknown']);
 $anotherControl = new AnotherControl();
 assertType('PHPStan\Type\Nette\Data\ComponentModelArrayAccess\AnotherControl', $anotherControl['another']);
 assertType('PHPStan\Type\Nette\Data\ComponentModelArrayAccess\SomeControl', $anotherControl['some']);
+assertType('PHPStan\Type\Nette\Data\ComponentModelArrayAccess\SomeControl', $anotherControl['another-some']);
+assertType('mixed~null', $anotherControl['another-unknown']);
 assertType('mixed~null', $anotherControl['unknown']);
 
 $overrideCreateControl = new OverrideCreateControl();
