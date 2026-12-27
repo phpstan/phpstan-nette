@@ -15,7 +15,7 @@ function doFoo(string $string) {
 		assertType('0', Strings::length($string));
 	}
 	assertType('string', $string);
-	assertType('int', Strings::length($string));
+	assertType('int<0, max>', Strings::length($string));
 
 	if (Strings::length($string) === 0) {
 		assertType('string', $string);
